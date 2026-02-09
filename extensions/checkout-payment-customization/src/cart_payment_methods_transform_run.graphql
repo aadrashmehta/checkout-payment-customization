@@ -1,0 +1,24 @@
+query CartPaymentMethodsTransformRunInput {
+  cart {
+    lines {
+      merchandise {
+        ... on ProductVariant {
+          product {
+            metafield(namespace: "custom", key: "b2b_product") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+  paymentMethods {
+    id
+    name
+  }
+  paymentCustomization {
+    metafield(namespace: "$app:checkout-payment-customization", key: "function-configuration") {
+      value
+    }
+  }
+}
